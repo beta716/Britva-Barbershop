@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRITVA — Премиальный барбершоп в Астане</title>
+    <meta name="description" content="Премиальный барбершоп в Астане с рейтингом 4.9. Профессиональные стрижки и безупречный сервис.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0B0B0B',
+                        foreground: '#FFFFFF',
+                        border: '#1F1F1F',
+                        secondary: '#1A1A1A',
+                        accent: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: #0B0B0B;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0B0B0B;
+            color: #FFFFFF;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .nav-link {
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        .btn-primary {
+            background-color: #FFFFFF;
+            color: #0B0B0B;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary {
+            border: 1px solid #1F1F1F;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1A1A1A;
+            border-color: #2F2F2F;
+        }
+
+        .service-item {
+            border-bottom: 1px solid #1F1F1F;
+            transition: background-color 0.3s ease;
+        }
+
+        .service-item:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .gallery-block {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1F1F1F 0%, #2A2A2A 100%);
+            border: 1px solid #1F1F1F;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-block:hover {
+            border-color: #2F2F2F;
+            transform: translateY(-4px);
+        }
+
+        .section {
+            padding: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 4rem 2rem;
+            }
+        }
+
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur border-b border-border z-50">
+        <div class="container-custom px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold tracking-wider">BRITVA</div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#prices" class="nav-link text-sm">Цены</a>
+                    <a href="#contact" class="nav-link text-sm">Контакты</a>
+                    <a href="#about" class="nav-link text-sm">О нас</a>
+                    <button class="btn-primary px-6 py-2 text-sm font-medium rounded" onclick="document.getElementById('bookModal').style.display='flex'">
+                        Записаться
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="md:hidden flex flex-col gap-1.5" onclick="toggleMobileMenu()">
+                    <div class="w-6 h-0.5 bg-foreground"></div>
+                    <div class="w-6 h-0.5 bg-foreground"></div>
+                    <div class="w-6 h-0.5 bg-foreground"></div>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-border">
+                <a href="#prices" class="block py-3 text-sm" onclick="toggleMobileMenu()">Цены</a>
+                <a href="#contact" class="block py-3 text-sm" onclick="toggleMobileMenu()">Контакты</a>
+                <a href="#about" class="block py-3 text-sm" onclick="toggleMobileMenu()">О нас</a>
+                <button class="btn-primary w-full mt-4 px-6 py-2 text-sm font-medium rounded" onclick="document.getElementById('bookModal').style.display='flex'; toggleMobileMenu()">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="section mt-20 md:mt-24">
+        <div class="container-custom px-4">
+            <div class="grid md:grid-cols-2 gap-10 items-center max-w-6xl mx-auto text-left py-6 md:py-20">
+                
+                <!-- Картинка теперь железно ПЕРВАЯ на мобилках -->
+                <div class="order-1 md:order-2 w-full aspect-square flex items-center justify-center overflow-hidden">
+                    <img src="Logo1.jpg.PNG" alt="Бритва Барбершоп Астана" class="w-full h-full object-contain rounded-full">
+                </div>
+    
+                <!-- Текст идет ВТОРЫМ на мобилках -->
+                <div class="order-2 md:order-1 space-y-6">
+                    <!-- Rating Badge -->
+                    <div class="inline-flex items-center gap-2 bg-muted px-4 py-1.5 border border-border border-solid rounded-full text-sm text-white">
+                        <span>★★★★★</span>
+                        <span class="text-foreground/70">4.9 • 200+ отзывов</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight tracking-tight text-white">
+                        Всем новым клиентам <span class="text-primary">удаление воском</span>, маска и укладка бесплатно!
+                    </h1>
+                    
+                    <p class="text-lg text-foreground/70 leading-relaxed max-w-xl">
+                        Премиальный барбершоп в Астане с рейтингом 4.9. Профессиональные стрижки и безупречный сервис.
+                    </p>
+                    
+                    <div class="pt-4">
+                        <button class="btn-primary px-8 py-4 text-lg font-medium rounded-lg w-full sm:w-auto hover:shadow-lg transition-all" onclick="document.getElementById('bookModal').style.display='flex'">
+                            Записаться на стрижку
+                        </button>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+
+                <!-- Feature Pills -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="border border-border rounded p-4">
+                        <div class="text-2xl font-bold">4.9★</div>
+                        <div class="text-xs text-foreground/60 mt-1">Рейтинг</div>
+                    </div>
+                    <div class="border border-border rounded p-4">
+                        <div class="text-2xl font-bold">10:00-21:00</div>
+                        <div class="text-xs text-foreground/60 mt-1">Часы работы</div>
+                    </div>
+                    <div class="border border-border rounded p-4">
+                        <div class="text-2xl font-bold">7 мин пешком</div>
+                        <div class="text-xs text-foreground/60 mt-1">От станций LRT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price List Section -->
+    <section id="prices" class="section">
+        <div class="container-custom px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Услуги и цены</h2>
+
+            <div class="space-y-4 max-w-2xl mx-auto px-4">
+                <div class="flex items-center justify-between p-4 border border-border/60 bg-background rounded-xl gap-4">
+                    <span class="font-medium text-white text-base md:text-lg">Мужская стрижка</span>
+                    <span class="font-bold text-white text-lg whitespace-nowrap">6 000 ₸</span>
+                </div>
+            
+                <div class="flex items-center justify-between p-4 border border-border/60 bg-background rounded-xl gap-4">
+                    <span class="font-medium text-white text-base md:text-lg">Стрижка + борода</span>
+                    <span class="font-bold text-white text-lg whitespace-nowrap">8 000 ₸</span>
+                </div>
+            
+                <div class="flex items-center justify-between p-4 border border-border/60 bg-background rounded-xl gap-4">
+                    <span class="font-medium text-white text-base md:text-lg">Стрижка + тонировка</span>
+                    <span class="font-bold text-white text-lg whitespace-nowrap">12 000 ₸</span>
+                </div>
+            
+                <div class="flex items-center justify-between p-4 border border-border/60 bg-background rounded-xl gap-4">
+                    <span class="font-medium text-white text-base md:text-lg">Коррекция бороды</span>
+                    <span class="font-bold text-white text-lg whitespace-nowrap">3 000 ₸</span>
+                </div>
+            
+                <div class="flex items-center justify-between p-4 border border-border/60 bg-background rounded-xl gap-4">
+                    <span class="font-medium text-white text-base md:text-lg">Детская стрижка <span class="text-xs text-foreground/60 block sm:inline">(до 10 лет)</span></span>
+                    <span class="font-bold text-white text-lg whitespace-nowrap">4 000 ₸</span>
+                </div>
+            
+                <div class="flex items-center justify-between p-4 border border-border/60 bg-background rounded-xl gap-4">
+                    <span class="font-medium text-white text-base md:text-lg">Детская стрижка <span class="text-xs text-foreground/60 block sm:inline">(10–18 лет)</span></span>
+                    <span class="font-bold text-white text-lg whitespace-nowrap">5 000 ₸</span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container-custom px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Наши работы</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="gallery-block rounded overflow-hidden">
+                    <img src="hair1.png.PNG" alt="Стрижка 1" class="w-full h-full object-cover aspect-[3/4]">
+                </div>
+                <div class="gallery-block rounded overflow-hidden">
+                    <img src="hair2.png.PNG" alt="Стрижка 2" class="w-full h-full object-cover aspect-[3/4]">
+                </div>
+                <div class="gallery-block rounded overflow-hidden">
+                    <img src="hair3.png.PNG" alt="Стрижка 3" class="w-full h-full object-cover aspect-[3/4]">
+                </div>
+                <div class="gallery-block rounded overflow-hidden">
+                    <img src="hair4.png.PNG" alt="Стрижка 4" class="w-full h-full object-cover aspect-[3/4]">
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="https://www.instagram.com/britva_astana?igsh=YmF6eXFoMGtmOTRv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-border bg-background hover:bg-muted font-medium py-2.5 px-5 rounded-lg transition-colors" style="color: #ffffff;">
+                    <svg class="w-5 h-5 inline-block" viewBox="0 0 24 24" style="fill: #ffffff;">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                    </svg>
+                    Смотреть портфолио
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container-custom px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">О нас</h2>
+
+            <div class="max-w-2xl mx-auto">
+                <div class="border border-border rounded p-6 md:p-8">
+                    <p class="text-lg text-foreground/80 mb-4 leading-relaxed">
+                        BRITVA — это премиальный барбершоп в центре Астаны, где каждый клиент получает индивидуальный подход и безупречный сервис.
+                    </p>
+                    <p class="text-lg text-foreground/80 mb-4 leading-relaxed">
+                        Наша команда опытных мастеров использует только профессиональные инструменты и качественные материалы для каждой процедуры.
+                    </p>
+                    <p class="text-lg text-foreground/80 leading-relaxed">
+                        С рейтингом 4.9 звезд и более чем 200 положительными отзывами, мы гордимся нашей репутацией и доверием клиентов.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container-custom px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Контакты</h2>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <!-- Address -->
+                <div class="border border-border rounded p-6">
+                    <div class="flex gap-4">
+                        <svg class="w-6 h-6 flex-shrink-0 text-foreground/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <div>
+                            <h3 class="font-bold mb-2">Адрес</h3>
+                            <p class="text-foreground/70">Улица Сыганак, 54а, 1 этаж, Есиль район, Астана</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hours -->
+                <div class="border border-border rounded p-6">
+                    <div class="flex gap-4">
+                        <svg class="w-6 h-6 flex-shrink-0 text-foreground/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <div>
+                            <h3 class="font-bold mb-2">Часы работы</h3>
+                            <p class="text-foreground/70">Пн – Вс: 10:00 – 21:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="border border-border rounded p-6">
+                    <div class="flex gap-4">
+                        <svg class="w-6 h-6 flex-shrink-0 text-foreground/60 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.387a12.035 12.035 0 01-7.108-7.108c-.145-.44.02-1.27.387-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                        </svg>
+                        <div>
+                            <h3 class="font-bold mb-2">Телефон</h3>
+                            <a href="tel:+77756099276" class="text-foreground/70 hover:text-foreground transition">+7 (775) 609-92-76</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social-->
+                <div class="border border-border rounded p-6">
+                    <div class="flex gap-4">
+                        <svg class="w-6 h-6 flex-shrink-0 text-foreground/60 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                        </svg>
+                        <div>
+                            <h3 class="font-bold mb-3">Соцсети</h3>
+                            <div class="flex gap-3">
+                                <!-- Instagram -->
+                                <a href="https://www.instagram.com/britva_astana?igsh=YmF6eXFoMGtmOTRv" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0 3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                                    </svg>
+                                </a>
+                                <!-- WhatsApp -->
+                                <a href="https://wa.me/77756099276" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground transition">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-8">
+        <div class="container-custom px-4 text-center text-foreground/60 text-sm">
+            <p>&copy; 2026 BRITVA Barbershop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50" onclick="if(event.target === this) this.style.display='none'">
+        <div class="bg-secondary border border-border rounded-lg max-w-sm w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold">Записаться</h3>
+                <button onclick="document.getElementById('bookModal').style.display='none'" class="text-foreground/50 hover:text-foreground">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <p class="text-foreground/70 mb-6">Позвоните нам или напишите в WhatsApp для бронирования</p>
+            
+            <div class="flex flex-col gap-3">
+                <a href="tel:+77756099276" class="btn-primary px-6 py-3 text-center font-medium rounded transition-all">
+                    📞 Позвонить
+                </a>
+                    <a href="https://wa.me/777560099276" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-black font-medium py-3 px-4 rounded-lg transition-colors mt-2">
+                        <svg class="w-5 h-5 fill-[#25D366]" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Написать в WhatsApp
+                    </a>
+                </a>
+            </div>
+            
+            <p class="text-xs text-foreground/50 text-center mt-4">
+                Мы открываемся в 10:00 ежедневно!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
